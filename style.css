@@ -114,6 +114,8 @@ body {
   display: flex;
   justify-content: space-between;
   align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
   padding: 4px 0;
 }
 
@@ -140,6 +142,59 @@ body {
   font-weight: 800;
   color: var(--text-main);
   letter-spacing: -0.5px;
+}
+
+.header-actions {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+.header-link-btn {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-color);
+  color: var(--text-main);
+  height: 42px;
+  padding: 0 14px;
+  border-radius: var(--radius-md);
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  text-decoration: none;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: var(--transition);
+}
+
+.header-link-btn svg {
+  flex-shrink: 0;
+  color: var(--text-muted);
+  transition: var(--transition);
+}
+
+.header-link-btn:hover {
+  background-color: var(--bg-card-sub);
+  border-color: var(--border-light);
+  transform: translateY(-1px);
+}
+
+.header-link-btn.link-homepage:hover {
+  border-color: rgba(225, 29, 72, 0.55);
+}
+
+.header-link-btn.link-homepage:hover svg {
+  color: var(--kyt-red-hover);
+}
+
+.header-link-btn.link-download:hover {
+  border-color: rgba(59, 130, 246, 0.55);
+}
+
+.header-link-btn.link-download:hover svg {
+  color: var(--accent-blue);
 }
 
 .theme-toggle-btn {
@@ -812,6 +867,27 @@ body.theme-light .copyable:hover {
 
   .app-title {
     font-size: 1.25rem;
+  }
+
+  .header-actions {
+    width: 100%;
+    gap: 8px;
+  }
+
+  .header-link-btn {
+    height: 38px;
+    padding: 0 10px;
+    font-size: 0.8rem;
+    gap: 5px;
+    flex: 1 1 auto;
+    justify-content: center;
+  }
+
+  .theme-toggle-btn {
+    width: 38px;
+    height: 38px;
+    font-size: 1.1rem;
+    flex-shrink: 0;
   }
 
   .search-row {
