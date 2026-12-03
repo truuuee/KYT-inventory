@@ -16,17 +16,38 @@
   let currentStatus = 'all';
   let searchQuery = '';
 
+  // 띄어쓰기 포함 복합 모델명 사전 정규화 (토큰 분리 전 치환)
+  const PHRASE_NORMALIZERS = [
+    [/\bz\s+classic\b/gi, 'z-classic'],
+    [/제트\s+클래식/g, '제트클래식'],
+    [/\bd\s+city\b/gi, 'd-city'],
+    [/\bnf\s+j\b/gi, 'nf-j'],
+    [/\bkx\s+1\b/gi, 'kx-1']
+  ];
+
   // 동의어 / 유사 검색어 그룹 매핑 (소문자 기준)
   const SYNONYM_GROUPS = [
-    ['levo', '레보'],
+    ['revo', 'levo', '레보'],
     ['ttr', '티티알'],
     ['글로시', '유광'],
     ['매트', '무광'],
     ['d-city', '디시티', '디씨티', 'dcity'],
     ['r1r', '알원알'],
     ['course', '코스'],
-    ['galaxy', '갤럭시']
+    ['galaxy', '갤럭시'],
+    ['nf-j', 'nfj'],
+    ['z-classic', 'zclassic', 'z classic', '제트클래식'],
+    ['voltus', '볼투스'],
+    ['magnum', '매그넘']
   ];
+
+  function normalizeSearchQuery(query) {
+    let normalized = String(query || '').toLowerCase();
+    for (const [pattern, replacement] of PHRASE_NORMALIZERS) {
+      normalized = normalized.replace(pattern, replacement);
+    }
+    return normalized;
+  }
 
   function expandSearchToken(token) {
     const lower = token.toLowerCase();
@@ -286,20 +307,27 @@
       result = result.filter(item => item.status === 'out-of-stock');
     }
 
-    // 3. Search Query (Multi-word search / AND condition with Synonym expansion)
+    // 3. Search Query (Multi-word search / AND condition with Phrase normalization, aliases & Synonym expansion)
     if (searchQuery) {
-      const tokens = searchQuery.toLowerCase().split(/\s+/).filter(Boolean);
+      const normalizedQuery = normalizeSearchQuery(searchQuery);
+      const tokens = normalizedQuery.split(/\s+/).filter(Boolean);
       result = result.filter(item => {
         const searchTargets = [
           item.product_name || '',
           item.product_code || '',
           item.item_code || '',
-          item.barcode || ''
+          item.barcode || '',
+          ...(item.aliases || [])
         ].join(' ').toLowerCase();
+        const searchTargetsNoSpace = searchTargets.replace(/\s+/g, '');
 
         return tokens.every(token => {
           const variants = expandSearchToken(token);
-          return variants.some(v => searchTargets.includes(v));
+          return variants.some(v => {
+            if (searchTargets.includes(v)) return true;
+            const vNoSpace = v.replace(/\s+/g, '');
+            return vNoSpace && searchTargetsNoSpace.includes(vNoSpace);
+          });
         });
       });
     }

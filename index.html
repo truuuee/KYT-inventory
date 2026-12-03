@@ -4,7 +4,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>KYT HELMET 재고 관리 시스템</title>
+  <title>KYT · INK · MDS 재고 관리 시스템</title>
   <!-- Google Fonts: Inter & Noto Sans KR -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -20,8 +20,8 @@
     <header class="app-header">
       <div class="header-main">
         <div class="brand-section">
-          <div class="brand-badge">KYT HELMET</div>
-          <h1 class="app-title">KYT HELMET 재고 관리 시스템</h1>
+          <div class="brand-badge">KYT · INK · MDS</div>
+          <h1 class="app-title">KYT · INK · MDS 재고 관리 시스템</h1>
         </div>
 
         <div class="header-actions">
@@ -66,7 +66,7 @@
             <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
           </svg>
           <input type="text" id="searchInput" class="search-input"
-            placeholder="상품명을 입력하세요 (현재고조회 기준 검색 / 띄어쓰기로 다중 검색 가능, 예: D-CITY 루센트 / 스트라이크)" autocomplete="off"
+            placeholder="상품명을 입력하세요 (현재고조회 기준 검색 / 띄어쓰기로 다중 검색 가능, 예: D-CITY 루센트 / A70 / 볼투스)" autocomplete="off"
             spellcheck="false">
           <button id="clearSearchBtn" class="clear-btn" title="검색어 지우기" aria-label="검색어 지우기">&times;</button>
         </div>
@@ -86,8 +86,10 @@
           <span class="filter-label">구분:</span>
           <div class="chip-container" id="categoryChips">
             <button class="chip active" data-cat="all">전체</button>
-            <button class="chip" data-cat="헬멧">헬멧</button>
-            <button class="chip" data-cat="파츠">파츠/쉴드/소품</button>
+            <button class="chip" data-cat="KYT헬멧">KYT헬멧</button>
+            <button class="chip" data-cat="INK헬멧">INK헬멧</button>
+            <button class="chip" data-cat="MDS헬멧">MDS헬멧</button>
+            <button class="chip" data-cat="헬멧파츠">헬멧파츠</button>
           </div>
         </div>
 
@@ -167,7 +169,7 @@
     <!-- Footer -->
     <footer class="app-footer">
       <div class="footer-content">
-        <span>KYT 헬멧 재고 자동화 관리 시스템 &bull; 공식 현재고 기준 뷰어</span>
+        <span>KYT · INK · MDS 헬멧 재고 자동화 관리 시스템 &bull; 공식 현재고 기준 뷰어</span>
         <span class="hint-text">💡 상품코드, 상품명, 품목코드, 바코드를 클릭하면 바로 복사할 수 있습니다.</span>
       </div>
     </footer>
